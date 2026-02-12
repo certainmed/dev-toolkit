@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="The Dev Toolkit — A collection of essential web developer utilities including CSS generators, encoders, text tools, and more.">
+    <meta name="theme-color" content="#0b0d13">
+    <title>The Dev Toolkit</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Hamburger Menu (mobile) -->
+    <button class="hamburger-button" onclick="toggleSidebar()" aria-label="Toggle navigation menu">☰</button>
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <h1>⚡ The Dev Toolkit</h1>
+            <span>Web Developer Utilities</span>
+        </div>
+
+        <div class="nav-category">CSS Generators</div>
+        <div class="nav-item active" data-tool="box-shadow">
+            <span class="nav-icon">◈</span>Box Shadow
+        </div>
+        <div class="nav-item" data-tool="gradient">
+            <span class="nav-icon">◆</span>Gradient Maker
+        </div>
+        <div class="nav-item" data-tool="border-radius">
+            <span class="nav-icon">▢</span>Border Radius
+        </div>
+
+        <div class="nav-category">Encoders / Decoders</div>
+        <div class="nav-item" data-tool="base64">
+            <span class="nav-icon">⊡</span>Base64
+        </div>
+        <div class="nav-item" data-tool="url-encoder">
+            <span class="nav-icon">⊞</span>URL Encoder
+        </div>
+        <div class="nav-item" data-tool="html-entity">
+            <span class="nav-icon">⊟</span>HTML Entity
+        </div>
+
+        <div class="nav-category">Text Manipulation</div>
+        <div class="nav-item" data-tool="case-converter">
+            <span class="nav-icon">⊠</span>Case Converter
+        </div>
+        <div class="nav-item" data-tool="json-formatter">
+            <span class="nav-icon">⊙</span>JSON Formatter
+        </div>
+        <div class="nav-item" data-tool="lorem-ipsum">
+            <span class="nav-icon">⊘</span>Lorem Ipsum
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- ========== BOX SHADOW ========== -->
+        <div class="tool-panel active" id="tool-box-shadow">
+            <div class="tool-header">
+                <h2>Box Shadow Generator</h2>
+                <p>Customize shadow parameters and copy the CSS.</p>
+            </div>
+            <div class="two-column-grid">
+                <div class="card">
+                    <div class="card-title">Controls</div>
+                    <div class="control-group">
+                        <label for="bs-h">Horizontal Offset: <span id="bs-hv">5</span>px</label>
+                        <input type="range" id="bs-h" title="Horizontal offset" min="-50" max="50" value="5"
+                            oninput="updateBoxShadow()">
+                    </div>
+                    <div class="control-group">
+                        <label for="bs-v">Vertical Offset: <span id="bs-vv">5</span>px</label>
+                        <input type="range" id="bs-v" title="Vertical offset" min="-50" max="50" value="5"
+                            oninput="updateBoxShadow()">
+                    </div>
+                    <div class="control-group">
+                        <label for="bs-b">Blur Radius: <span id="bs-bv">15</span>px</label>
+                        <input type="range" id="bs-b" title="Blur radius" min="0" max="100" value="15"
+                            oninput="updateBoxShadow()">
+                    </div>
+                    <div class="control-group">
+                        <label for="bs-s">Spread: <span id="bs-sv">0</span>px</label>
+                        <input type="range" id="bs-s" title="Spread radius" min="-50" max="50" value="0"
+                            oninput="updateBoxShadow()">
+                    </div>
+                    <div class="control-group">
+                        <label>Color &amp; Opacity</label>
+                        <div class="control-row">
+                            <input type="color" id="bs-c" title="Shadow color" value="#7c6aef"
+                                oninput="updateBoxShadow()">
+                            <input type="text" id="bs-o" title="Shadow opacity" value="0.5" class="input-w-56"
+                                oninput="updateBoxShadow()">
+                            <span class="opacity-label">opacity</span>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="bs-i" onchange="updateBoxShadow()">Inset Shadow
+                        </label>
+                    </div>
+                </div>
+                <div>
+                    <div class="card">
+                        <div class="card-title">Preview</div>
+                        <div class="preview-container">
+                            <div class="shadow-preview" id="bs-prev"></div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">CSS Output</div>
+                        <div class="code-output" id="bs-out">
+                            <button class="copy-button" onclick="copyFromElement('bs-out')">Copy</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== GRADIENT ========== -->
+        <div class="tool-panel" id="tool-gradient">
+            <div class="tool-header">
+                <h2>Gradient Maker</h2>
+                <p>Create CSS linear gradients with live preview.</p>
+            </div>
+            <div class="two-column-grid">
+                <div class="card">
+                    <div class="card-title">Controls</div>
+                    <div class="control-group">
+                        <label for="gr-a">Angle: <span id="gr-av">90</span>°</label>
+                        <input type="range" id="gr-a" title="Gradient angle" min="0" max="360" value="90"
+                            oninput="updateGradient()">
+                    </div>
+                    <div class="control-group">
+                        <label>Color 1</label>
+                        <div class="control-row">
+                            <input type="color" id="gr-c1" title="Gradient color 1" value="#7c6aef"
+                                oninput="updateGradient()">
+                            <input type="text" id="gr-s1" title="Color 1 stop position" value="0" class="input-w-48"
+                                oninput="updateGradient()">
+                            <span class="opacity-label">%</span>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label>Color 2</label>
+                        <div class="control-row">
+                            <input type="color" id="gr-c2" title="Gradient color 2" value="#2dd4bf"
+                                oninput="updateGradient()">
+                            <input type="text" id="gr-s2" title="Color 2 stop position" value="100" class="input-w-48"
+                                oninput="updateGradient()">
+                            <span class="opacity-label">%</span>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label>Color 3 (optional)</label>
+                        <div class="control-row">
+                            <input type="color" id="gr-c3" title="Gradient color 3" value="#fbbf24"
+                                oninput="updateGradient()">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="gr-c3e" onchange="updateGradient()">Enable
+                            </label>
+                        </div>
+                    </div>
+                    <div class="button-group mt-14">
+                        <button class="btn btn-secondary"
+                            onclick="applyGradientPreset('#667eea','#764ba2')">Violet</button>
+                        <button class="btn btn-secondary"
+                            onclick="applyGradientPreset('#f093fb','#f5576c')">Pink</button>
+                        <button class="btn btn-secondary"
+                            onclick="applyGradientPreset('#4facfe','#00f2fe')">Sky</button>
+                        <button class="btn btn-secondary"
+                            onclick="applyGradientPreset('#43e97b','#38f9d7')">Mint</button>
+                        <button class="btn btn-secondary"
+                            onclick="applyGradientPreset('#fa709a','#fee140')">Sunset</button>
+                    </div>
+                </div>
+                <div>
+                    <div class="card">
+                        <div class="card-title">Preview</div>
+                        <div class="gradient-preview" id="gr-prev"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">CSS Output</div>
+                        <div class="code-output" id="gr-out">
+                            <button class="copy-button" onclick="copyFromElement('gr-out')">Copy</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== BORDER RADIUS ========== -->
+        <div class="tool-panel" id="tool-border-radius">
+            <div class="tool-header">
+                <h2>Border Radius Previewer</h2>
+                <p>Visualize and customize each box corner.</p>
+            </div>
+            <div class="two-column-grid">
+                <div class="card">
+                    <div class="card-title">Controls</div>
+                    <div class="control-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="br-lk" checked onchange="updateBorderRadius()">Link all corners
+                        </label>
+                    </div>
+                    <div class="control-group">
+                        <label for="br-tl">Top-Left: <span id="br-tlv">20</span>px</label>
+                        <input type="range" id="br-tl" title="Top-left radius" min="0" max="150" value="20"
+                            oninput="updateBorderRadius()">
+                    </div>
+                    <div class="control-group">
+                        <label for="br-tr">Top-Right: <span id="br-trv">20</span>px</label>
+                        <input type="range" id="br-tr" title="Top-right radius" min="0" max="150" value="20"
+                            oninput="updateBorderRadius()">
+                    </div>
+                    <div class="control-group">
+                        <label for="br-br">Bottom-Right: <span id="br-brv">20</span>px</label>
+                        <input type="range" id="br-br" title="Bottom-right radius" min="0" max="150" value="20"
+                            oninput="updateBorderRadius()">
+                    </div>
+                    <div class="control-group">
+                        <label for="br-bl">Bottom-Left: <span id="br-blv">20</span>px</label>
+                        <input type="range" id="br-bl" title="Bottom-left radius" min="0" max="150" value="20"
+                            oninput="updateBorderRadius()">
+                    </div>
+                    <div class="control-group">
+                        <label for="br-bg">Color</label>
+                        <input type="color" id="br-bg" title="Preview color" value="#7c6aef"
+                            oninput="updateBorderRadius()">
+                    </div>
+                </div>
+                <div>
+                    <div class="card">
+                        <div class="card-title">Preview</div>
+                        <div class="preview-container">
+                            <div class="border-radius-preview" id="br-prev"></div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">CSS Output</div>
+                        <div class="code-output" id="br-out">
+                            <button class="copy-button" onclick="copyFromElement('br-out')">Copy</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== BASE64 ========== -->
+        <div class="tool-panel" id="tool-base64">
+            <div class="tool-header">
+                <h2>Base64 Encoder / Decoder</h2>
+                <p>Convert text to Base64 and vice versa.</p>
+            </div>
+            <div class="two-column-grid">
+                <div class="card">
+                    <div class="card-title">Input</div>
+                    <textarea id="b64-in" placeholder="Enter text here..."></textarea>
+                    <div class="button-group mt-10">
+                        <button class="btn btn-primary" onclick="base64Encode()">Encode →</button>
+                        <button class="btn btn-secondary" onclick="base64Decode()">← Decode</button>
+                        <button class="btn btn-secondary" onclick="swapTextareas('b64-in','b64-ot')">⇄ Swap</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Output</div>
+                    <textarea id="b64-ot" readonly placeholder="Result..."></textarea>
+                    <button class="btn btn-success mt-10" onclick="copyTextarea('b64-ot')">Copy Output</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== URL ENCODER ========== -->
+        <div class="tool-panel" id="tool-url-encoder">
+            <div class="tool-header">
+                <h2>URL Encoder / Decoder</h2>
+                <p>Encode or decode special characters for URLs.</p>
+            </div>
+            <div class="two-column-grid">
+                <div class="card">
+                    <div class="card-title">Input</div>
+                    <textarea id="url-in" placeholder="Enter text or URL..."></textarea>
+                    <div class="button-group mt-10">
+                        <button class="btn btn-primary" onclick="urlEncode()">Encode →</button>
+                        <button class="btn btn-secondary" onclick="urlDecode()">← Decode</button>
+                        <button class="btn btn-secondary" onclick="swapTextareas('url-in','url-ot')">⇄ Swap</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Output</div>
+                    <textarea id="url-ot" readonly placeholder="Result..."></textarea>
+                    <button class="btn btn-success mt-10" onclick="copyTextarea('url-ot')">Copy Output</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== HTML ENTITY ========== -->
+        <div class="tool-panel" id="tool-html-entity">
+            <div class="tool-header">
+                <h2>HTML Entity Encoder / Decoder</h2>
+                <p>Convert special characters to HTML entities and back.</p>
+            </div>
+            <div class="two-column-grid">
+                <div class="card">
+                    <div class="card-title">Input</div>
+                    <textarea id="htm-in" placeholder='e.g. <div class="test">&copy;</div>'></textarea>
+                    <div class="button-group mt-10">
+                        <button class="btn btn-primary" onclick="htmlEntityEncode()">Encode →</button>
+                        <button class="btn btn-secondary" onclick="htmlEntityDecode()">← Decode</button>
+                        <button class="btn btn-secondary" onclick="swapTextareas('htm-in','htm-ot')">⇄ Swap</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Output</div>
+                    <textarea id="htm-ot" readonly placeholder="Result..."></textarea>
+                    <button class="btn btn-success mt-10" onclick="copyTextarea('htm-ot')">Copy Output</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== CASE CONVERTER ========== -->
+        <div class="tool-panel" id="tool-case-converter">
+            <div class="tool-header">
+                <h2>Case Converter</h2>
+                <p>Transform text between different naming conventions.</p>
+            </div>
+            <div class="card">
+                <div class="card-title">Input</div>
+                <textarea id="cc-in" class="textarea-short"
+                    placeholder="Type or paste text...">hello world example text</textarea>
+            </div>
+            <div class="button-group mb-16">
+                <button class="btn btn-primary" onclick="convertCase('upper')">UPPERCASE</button>
+                <button class="btn btn-primary" onclick="convertCase('lower')">lowercase</button>
+                <button class="btn btn-primary" onclick="convertCase('title')">Title Case</button>
+                <button class="btn btn-primary" onclick="convertCase('sentence')">Sentence case</button>
+                <button class="btn btn-primary" onclick="convertCase('camel')">camelCase</button>
+                <button class="btn btn-primary" onclick="convertCase('pascal')">PascalCase</button>
+                <button class="btn btn-primary" onclick="convertCase('snake')">snake_case</button>
+                <button class="btn btn-primary" onclick="convertCase('kebab')">kebab-case</button>
+                <button class="btn btn-primary" onclick="convertCase('const')">CONSTANT_CASE</button>
+                <button class="btn btn-primary" onclick="convertCase('dot')">dot.case</button>
+                <button class="btn btn-primary" onclick="convertCase('toggle')">tOGGLE</button>
+            </div>
+            <div class="card">
+                <div class="card-title">Output</div>
+                <textarea id="cc-ot" readonly class="textarea-short" placeholder="Converted text..."></textarea>
+                <button class="btn btn-success mt-10" onclick="copyTextarea('cc-ot')">Copy</button>
+            </div>
+        </div>
+
+        <!-- ========== JSON FORMATTER ========== -->
+        <div class="tool-panel" id="tool-json-formatter">
+            <div class="tool-header">
+                <h2>JSON Formatter</h2>
+                <p>Pretty print, minify, and validate JSON data.</p>
+            </div>
+            <div class="two-column-grid">
+                <div class="card">
+                    <div class="card-title">Input JSON</div>
+                    <textarea id="js-in" class="textarea-json"
+                        placeholder='{"name":"Dev Toolkit","version":1,"features":["shadow","gradient","base64"]}'></textarea>
+                    <div class="control-row-wrap mt-10">
+                        <div>
+                            <label class="inline-label" for="js-id">Indent</label>
+                            <select id="js-id" title="Indent size" class="input-w-72">
+                                <option value="2" selected>2</option>
+                                <option value="4">4</option>
+                                <option value="8">8</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" onclick="jsonFormat()">Pretty Print</button>
+                        <button class="btn btn-secondary" onclick="jsonMinify()">Minify</button>
+                        <button class="btn btn-secondary" onclick="jsonValidate()">Validate</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Output</div>
+                    <div id="js-st" class="json-status"></div>
+                    <textarea id="js-ot" class="textarea-json" readonly placeholder="Formatted JSON..."></textarea>
+                    <button class="btn btn-success mt-10" onclick="copyTextarea('js-ot')">Copy</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== LOREM IPSUM ========== -->
+        <div class="tool-panel" id="tool-lorem-ipsum">
+            <div class="tool-header">
+                <h2>Lorem Ipsum Generator</h2>
+                <p>Generate placeholder text for your designs.</p>
+            </div>
+            <div class="card">
+                <div class="card-title">Options</div>
+                <div class="control-row-options">
+                    <div>
+                        <label class="block-label" for="lo-tp">Type</label>
+                        <select id="lo-tp" title="Output type">
+                            <option value="paragraphs">Paragraphs</option>
+                            <option value="sentences">Sentences</option>
+                            <option value="words">Words</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block-label" for="lo-ct">Count</label>
+                        <input type="number" id="lo-ct" title="Number of items" value="3" min="1" max="50">
+                    </div>
+                    <label class="checkbox-label align-end">
+                        <input type="checkbox" id="lo-st" checked>Start with "Lorem ipsum…"
+                    </label>
+                    <button class="btn btn-primary align-end" onclick="generateLoremIpsum()">Generate</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-title">Output</div>
+                <textarea id="lo-ot" class="textarea-tall" readonly placeholder="Generated text..."></textarea>
+                <div class="control-row mt-10">
+                    <button class="btn btn-success" onclick="copyTextarea('lo-ot')">Copy</button>
+                    <span id="lo-info" class="lorem-info"></span>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">Copied to clipboard!</div>
+
+    <!-- Noscript Fallback -->
+    <noscript>
+        <p class="noscript-message">
+            JavaScript is required to use The Dev Toolkit. Please enable JavaScript in your browser.
+        </p>
+    </noscript>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

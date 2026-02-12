@@ -1,0 +1,715 @@
+/* =========================================
+   The Dev Toolkit — Stylesheet
+   ========================================= */
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ---------- Design Tokens ---------- */
+:root {
+    --bg-deepest: #0b0d13;
+    --bg-surface: #12151f;
+    --bg-elevated: #1a1e2e;
+    --bg-input: #232840;
+    --text-primary: #e2e5f0;
+    --text-secondary: #7c829e;
+    --accent: #7c6aef;
+    --accent-light: #9580ff;
+    --accent-glow: rgba(124, 106, 239, 0.25);
+    --teal: #2dd4bf;
+    --rose: #fb7185;
+    --amber: #fbbf24;
+    --border: #262b40;
+    --radius: 10px;
+    --sidebar-width: 256px;
+    --transition-fast: 0.15s ease;
+    --transition-medium: 0.3s ease;
+}
+
+/* ---------- Base ---------- */
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg-deepest);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--bg-surface);
+    border-right: 1px solid var(--border);
+    padding: 0;
+    overflow-y: auto;
+    z-index: 100;
+    transition: transform var(--transition-medium);
+}
+
+.sidebar-logo {
+    padding: 22px 22px 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.sidebar-logo h1 {
+    font-size: 1.18rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #7c6aef, #a78bfa, #2dd4bf);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 2px;
+    animation: gradientShimmer 6s ease infinite;
+}
+
+@keyframes gradientShimmer {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.sidebar-logo span {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+}
+
+.nav-category {
+    padding: 18px 22px 6px;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: var(--text-secondary);
+    font-weight: 700;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 22px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-size: 0.84rem;
+    font-weight: 500;
+    border-left: 3px solid transparent;
+    transition: all var(--transition-fast);
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.nav-item:hover {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    padding-left: 26px;
+}
+
+.nav-item.active {
+    background: rgba(124, 106, 239, 0.08);
+    color: var(--accent-light);
+    border-left-color: var(--accent);
+}
+
+.nav-item .nav-icon {
+    width: 20px;
+    text-align: center;
+    font-size: 0.92rem;
+    flex-shrink: 0;
+}
+
+/* ---------- Main Content ---------- */
+.main-content {
+    margin-left: var(--sidebar-width);
+    padding: 28px 36px 40px;
+    min-height: 100vh;
+}
+
+.tool-header {
+    margin-bottom: 26px;
+}
+
+.tool-header h2 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.tool-header p {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+}
+
+/* ---------- Tool Panels ---------- */
+.tool-panel {
+    display: none;
+    animation: panelFadeIn 0.35s ease;
+}
+
+.tool-panel.active {
+    display: block;
+}
+
+@keyframes panelFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Cards ---------- */
+.card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 18px;
+    transition: border-color var(--transition-medium), box-shadow var(--transition-medium);
+}
+
+.card:hover {
+    border-color: rgba(124, 106, 239, 0.2);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+}
+
+.card-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 14px;
+}
+
+/* ---------- Grid ---------- */
+.two-column-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+/* ---------- Form Controls ---------- */
+.control-group {
+    margin-bottom: 14px;
+}
+
+.control-group label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.control-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Range Input */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1;
+    height: 5px;
+    background: var(--bg-input);
+    border-radius: 3px;
+    outline: none;
+    transition: background var(--transition-fast);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    background: var(--accent);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 8px var(--accent-glow);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 14px var(--accent-glow);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: var(--accent);
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 0 8px var(--accent-glow);
+}
+
+/* Text / Number / Select Inputs */
+input[type="number"],
+input[type="text"],
+select {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    font-family: 'JetBrains Mono', monospace;
+    outline: none;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+input[type="number"]:focus,
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+input[type="number"] {
+    width: 62px;
+    text-align: center;
+}
+
+/* Color Input */
+input[type="color"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 38px;
+    height: 34px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    background: none;
+    padding: 2px;
+    transition: border-color var(--transition-fast);
+}
+
+input[type="color"]:hover {
+    border-color: var(--accent);
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+input[type="color"]::-webkit-color-swatch {
+    border: none;
+    border-radius: 3px;
+}
+
+/* Textarea */
+textarea {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-family: 'JetBrains Mono', monospace;
+    resize: vertical;
+    min-height: 120px;
+    outline: none;
+    line-height: 1.6;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+/* Checkbox Group */
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    transition: color var(--transition-fast);
+}
+
+.checkbox-label:hover {
+    color: var(--text-primary);
+}
+
+.checkbox-label input {
+    accent-color: var(--accent);
+    width: 15px;
+    height: 15px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    padding: 8px 16px;
+    border-radius: 7px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    transition: all var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: var(--accent-light);
+    box-shadow: 0 4px 20px var(--accent-glow);
+    transform: translateY(-1px);
+}
+
+.btn-primary:active {
+    transform: translateY(0) scale(0.97);
+}
+
+.btn-secondary {
+    background: var(--bg-input);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent-light);
+    transform: translateY(-1px);
+}
+
+.btn-success {
+    background: var(--teal);
+    color: #0b0d13;
+}
+
+.btn-success:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(45, 212, 191, 0.25);
+}
+
+.button-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ---------- Code Output ---------- */
+.code-output {
+    background: var(--bg-deepest);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--teal);
+    overflow-x: auto;
+    position: relative;
+    white-space: pre-wrap;
+    word-break: break-all;
+    line-height: 1.6;
+    min-height: 48px;
+}
+
+.copy-button {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    padding: 3px 9px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 0.7rem;
+    font-family: 'Inter', sans-serif;
+    transition: all var(--transition-fast);
+    z-index: 2;
+}
+
+.copy-button:hover {
+    color: var(--accent-light);
+    border-color: var(--accent);
+    background: var(--bg-input);
+}
+
+/* ---------- Preview Boxes ---------- */
+.preview-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    background:
+        repeating-conic-gradient(var(--bg-input) 0% 25%, var(--bg-deepest) 0% 50%) 50% / 20px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    padding: 28px;
+}
+
+.shadow-preview {
+    width: 130px;
+    height: 130px;
+    background: var(--bg-elevated);
+    border-radius: 12px;
+    transition: all var(--transition-medium);
+}
+
+.gradient-preview {
+    width: 100%;
+    height: 180px;
+    border-radius: 8px;
+    transition: all var(--transition-medium);
+}
+
+.border-radius-preview {
+    width: 160px;
+    height: 160px;
+    background: var(--accent);
+    transition: all var(--transition-medium);
+}
+
+/* ---------- Hamburger Menu ---------- */
+.hamburger-button {
+    display: none;
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 200;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.15rem;
+    align-items: center;
+    justify-content: center;
+    transition: background var(--transition-fast);
+}
+
+.hamburger-button:hover {
+    background: var(--bg-elevated);
+}
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 90;
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+}
+
+/* ---------- Toast Notification ---------- */
+.toast {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    background: var(--bg-surface);
+    border: 1px solid var(--accent);
+    color: var(--text-primary);
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    z-index: 999;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all var(--transition-medium);
+    pointer-events: none;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* ---------- Select Options ---------- */
+select option {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+    .two-column-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .hamburger-button {
+        display: flex;
+    }
+
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay.show {
+        display: block;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 64px 14px 30px;
+    }
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-deepest);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+/* Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) var(--bg-deepest);
+}
+
+/* ---------- Utility ---------- */
+.opacity-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.inline-label {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    margin-right: 6px;
+}
+
+.block-label {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* Width variants for small inputs */
+.input-w-56 {
+    width: 56px;
+}
+
+.input-w-48 {
+    width: 48px;
+}
+
+.input-w-72 {
+    width: 72px;
+}
+
+/* Spacing utility classes */
+.mt-10 {
+    margin-top: 10px;
+}
+
+.mt-14 {
+    margin-top: 14px;
+}
+
+.mb-16 {
+    margin-bottom: 16px;
+}
+
+/* Textarea height variants */
+.textarea-short {
+    min-height: 90px;
+}
+
+.textarea-tall {
+    min-height: 240px;
+}
+
+.textarea-json {
+    min-height: 260px;
+}
+
+/* Layout modifiers */
+.control-row-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.control-row-options {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.align-end {
+    align-self: flex-end;
+}
+
+/* JSON status area */
+.json-status {
+    margin-bottom: 8px;
+    font-size: 0.82rem;
+    min-height: 20px;
+}
+
+/* Lorem info display */
+.lorem-info {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+/* Noscript fallback */
+.noscript-message {
+    padding: 40px;
+    text-align: center;
+    color: #e2e5f0;
+    font-family: sans-serif;
+}
